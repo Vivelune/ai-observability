@@ -7,7 +7,8 @@
     "build": "tsc -p tsconfig.json",
     "start": "node --env-file=../../.env dist/main.js",
     "db:migrate": "node --env-file=../../.env scripts/migrate.mjs",
-    "db:create-key": "node --env-file=../../.env scripts/create-key.mjs"
+    "db:create-key": "node --env-file=../../.env scripts/create-key.mjs",
+    "db:set-price": "node --env-file=../../.env scripts/set-price.mjs"
   },
   "dependencies": {
     "@ai-observability/schema": "workspace:*",

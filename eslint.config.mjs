@@ -9,6 +9,7 @@ const nodeGlobals = {
   clearTimeout: "readonly",
   console: "readonly",
   fetch: "readonly",
+  performance: "readonly",
   process: "readonly",
   setInterval: "readonly",
   setTimeout: "readonly",
