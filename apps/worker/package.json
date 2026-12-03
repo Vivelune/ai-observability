@@ -1,0 +1,24 @@
+{
+  "name": "@ai-observability/worker",
+  "version": "0.0.1",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file=../../.env dist/main.js",
+    "db:migrate": "node --env-file=../../.env scripts/migrate.mjs",
+    "query-trace": "node --env-file=../../.env scripts/query-trace.mjs"
+  },
+  "dependencies": {
+    "@ai-observability/schema": "workspace:*",
+    "@clickhouse/client": "^1.10.0",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.13.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "typescript": "^5.6.0"
+  }
+}
