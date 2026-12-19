@@ -4,6 +4,7 @@ import { loadConfig, type Config } from "./config";
 import { EventsController } from "./events.controller";
 import { HealthController } from "./health.controller";
 import { KafkaEventProducer } from "./kafka-producer";
+import { NullEventProducer } from "./null-producer";
 import { JsonLogger } from "./logger";
 import { PgApiKeyStore } from "./pg-key-store";
 import { TokenBucketLimiter } from "./token-bucket";
@@ -29,7 +30,12 @@ import { API_KEY_STORE, CONFIG, EVENT_PRODUCER, LOGGER, RATE_LIMITER } from "./t
         ),
       inject: [CONFIG, LOGGER],
     },
-    { provide: EVENT_PRODUCER, useClass: KafkaEventProducer },
+    {
+      provide: EVENT_PRODUCER,
+      useFactory: (config: Config, logger: JsonLogger) =>
+        config.dryRun ? new NullEventProducer(logger) : new KafkaEventProducer(config, logger),
+      inject: [CONFIG, LOGGER],
+    },
     {
       provide: RATE_LIMITER,
       useFactory: (config: Config) =>
