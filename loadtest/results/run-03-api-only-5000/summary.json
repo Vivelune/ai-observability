@@ -1,0 +1,47 @@
+{
+  "name": "run-03-api-only-5000",
+  "started_at": "2026-12-12T06:57:31.419Z",
+  "finished_at": "2026-12-12T06:58:56.579Z",
+  "config": {
+    "peak_events_per_second": 5000,
+    "events_per_request": 20,
+    "warmup": "10s",
+    "ramp": "20s",
+    "hold": "45s",
+    "mode": "api-only"
+  },
+  "environment": {
+    "os": "Linux 6.18.44-fc-v1607 (x64)",
+    "cpu": "1 x Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "memory_gb": 3.9,
+    "node": "v22.23.5",
+    "k6": "k6 v0.55.0 (commit/90bb9415d0, go1.23.3, linux/amd64)",
+    "docker": "not available",
+    "note": "k6, the API, the worker and the databases ran on this one machine unless you say otherwise"
+  },
+  "api": {
+    "requests": 15949,
+    "failed_rate": 0,
+    "p50_ms": 1.2,
+    "p95_ms": 159.7,
+    "p99_ms": 235.6,
+    "max_ms": 403.2,
+    "events_sent": 318980,
+    "events_accepted": 318980,
+    "events_rejected": 0,
+    "http_429": 0,
+    "http_5xx": 0,
+    "average_events_per_second": 3753,
+    "peak_events_per_second": 5116
+  },
+  "pipeline": {
+    "kafka_measured": false
+  },
+  "clickhouse": null,
+  "verdict": {
+    "dropped_events": null,
+    "zero_dropped": null,
+    "error_rate_ok": true,
+    "api_p95_under_500ms": true
+  }
+}

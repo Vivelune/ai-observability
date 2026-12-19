@@ -2,3 +2,5 @@ dist
 node_modules
 .next
 pnpm-lock.yaml
+loadtest/results
+docs/load-test

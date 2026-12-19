@@ -1,0 +1,25 @@
+profile: /tmp/prof/CPU.20261208.211041.234.0.001.cpuprofile
+sampled 44038 ms, of which 9175 ms busy (21%)
+
+share of BUSY time by area
+  48.8%  node internals and other
+  20.7%  garbage collection
+  12.5%  zod validation
+   9.2%  http and body parsing
+   7.4%  our code
+   1.4%  native (program)
+   0.1%  nestjs
+
+top 12 functions by self time (share of busy time)
+  20.7%  (garbage collector)  [:0]
+  18.7%  writev  [:0]
+   4.4%  datetimeRegex  [zod/v3/types.cjs:432]
+   3.8%  ingest  [ingest/dist/events.controller.js:28]
+   3.0%  _parse  [zod/v3/types.cjs:1956]
+   2.6%  parse  [lib/types/json.js:76]
+   1.4%  (program)  [:0]
+   1.2%  wrapSafe  [modules/cjs/loader:1671]
+   1.1%  _parse  [zod/v3/types.cjs:487]
+   0.9%  emit  [node:events:466]
+   0.9%  endsBeforeStart  [schema/dist/index.js:137]
+   0.9%  mergeObjectSync  [v3/helpers/parseUtil.cjs:90]

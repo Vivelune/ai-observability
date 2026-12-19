@@ -15,6 +15,11 @@ const schema = z.object({
   RATE_LIMIT_BURST: z.coerce.number().positive().default(5000),
   KEY_CACHE_TTL_MS: z.coerce.number().int().nonnegative().default(60_000),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
+  // Load-testing aid: validate and authenticate as usual, but do not publish to Redpanda.
+  INGEST_DRY_RUN: z
+    .string()
+    .optional()
+    .transform((value) => value === "1" || value === "true"),
 });
 
 export interface Config {
@@ -30,6 +35,7 @@ export interface Config {
   rateLimitBurst: number;
   keyCacheTtlMs: number;
   logLevel: "debug" | "info" | "warn" | "error";
+  dryRun: boolean;
 }
 
 export function loadConfig(env: Record<string, string | undefined> = process.env): Config {
@@ -47,5 +53,6 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     rateLimitBurst: parsed.RATE_LIMIT_BURST,
     keyCacheTtlMs: parsed.KEY_CACHE_TTL_MS,
     logLevel: parsed.LOG_LEVEL,
+    dryRun: parsed.INGEST_DRY_RUN,
   };
 }

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="960" height="456" fill="#ffffff"/>
+<text x="20" y="24" font-size="16" font-weight="700" fill="#111827">Load test run-03-api-only-5000</text>
+<text x="20" y="44" font-size="12" fill="#374151">Target 5000 events/s, 20 events per request. 1 x Intel(R) Xeon(R) Processor @ 2.10GHz, 3.9 GB RAM.</text>
+<text x="20" y="61" font-size="12" fill="#374151">API p50 1.2 ms, p95 159.7 ms, p99 235.6 ms. Errors 0.00%. Stored events not measured.</text>
+<text x="62" y="84" font-size="13" font-weight="600" fill="#111827">Events per second</text>
+<line x1="62" y1="232" x2="946" y2="232" stroke="#e5e7eb"/>
+<text x="56" y="236" font-size="10" text-anchor="end" fill="#6b7280">0</text>
+<line x1="62" y1="197.5" x2="946" y2="197.5" stroke="#e5e7eb"/>
+<text x="56" y="201.5" font-size="10" text-anchor="end" fill="#6b7280">2.5k</text>
+<line x1="62" y1="163" x2="946" y2="163" stroke="#e5e7eb"/>
+<text x="56" y="167" font-size="10" text-anchor="end" fill="#6b7280">5.0k</text>
+<line x1="62" y1="128.5" x2="946" y2="128.5" stroke="#e5e7eb"/>
+<text x="56" y="132.5" font-size="10" text-anchor="end" fill="#6b7280">7.5k</text>
+<line x1="62" y1="94" x2="946" y2="94" stroke="#e5e7eb"/>
+<text x="56" y="98" font-size="10" text-anchor="end" fill="#6b7280">10k</text>
+<text x="62" y="250" font-size="10" text-anchor="middle" fill="#6b7280">0s</text>
+<text x="209.33333333333331" y="250" font-size="10" text-anchor="middle" fill="#6b7280">14s</text>
+<text x="356.66666666666663" y="250" font-size="10" text-anchor="middle" fill="#6b7280">28s</text>
+<text x="504" y="250" font-size="10" text-anchor="middle" fill="#6b7280">41s</text>
+<text x="651.3333333333333" y="250" font-size="10" text-anchor="middle" fill="#6b7280">55s</text>
+<text x="798.6666666666667" y="250" font-size="10" text-anchor="middle" fill="#6b7280">69s</text>
+<text x="946" y="250" font-size="10" text-anchor="middle" fill="#6b7280">83s</text>
+<path d="M88.8,226.7 L142.4,218.1 L195.9,207.1 L249.5,194.1 L303.1,181.2 L356.7,168.4 L410.2,163.1 L463.8,164.5 L517.4,163.0 L571.0,161.4 L624.5,164.0 L678.1,162.0 L731.7,163.4 L785.3,162.6 L838.8,165.3 L892.4,181.1 L946.0,217.6" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="392" y1="80" x2="406" y2="80" stroke="#2563eb" stroke-width="3"/>
+<text x="410" y="84" font-size="11" fill="#374151">accepted by the API (k6)</text>
+<text x="62" y="274" font-size="13" font-weight="600" fill="#111827">API latency (ms)</text>
+<line x1="62" y1="422" x2="946" y2="422" stroke="#e5e7eb"/>
+<text x="56" y="426" font-size="10" text-anchor="end" fill="#6b7280">0</text>
+<line x1="62" y1="387.5" x2="946" y2="387.5" stroke="#e5e7eb"/>
+<text x="56" y="391.5" font-size="10" text-anchor="end" fill="#6b7280">125</text>
+<line x1="62" y1="353" x2="946" y2="353" stroke="#e5e7eb"/>
+<text x="56" y="357" font-size="10" text-anchor="end" fill="#6b7280">250</text>
+<line x1="62" y1="318.5" x2="946" y2="318.5" stroke="#e5e7eb"/>
+<text x="56" y="322.5" font-size="10" text-anchor="end" fill="#6b7280">375</text>
+<line x1="62" y1="284" x2="946" y2="284" stroke="#e5e7eb"/>
+<text x="56" y="288" font-size="10" text-anchor="end" fill="#6b7280">500</text>
+<text x="62" y="440" font-size="10" text-anchor="middle" fill="#6b7280">0s</text>
+<text x="209.33333333333331" y="440" font-size="10" text-anchor="middle" fill="#6b7280">14s</text>
+<text x="356.66666666666663" y="440" font-size="10" text-anchor="middle" fill="#6b7280">28s</text>
+<text x="504" y="440" font-size="10" text-anchor="middle" fill="#6b7280">41s</text>
+<text x="651.3333333333333" y="440" font-size="10" text-anchor="middle" fill="#6b7280">55s</text>
+<text x="798.6666666666667" y="440" font-size="10" text-anchor="middle" fill="#6b7280">69s</text>
+<text x="946" y="440" font-size="10" text-anchor="middle" fill="#6b7280">83s</text>
+<path d="M88.8,421.6 L142.4,421.7 L195.9,421.7 L249.5,421.7 L303.1,421.7 L356.7,421.7 L410.2,421.6 L463.8,421.6 L517.4,421.6 L571.0,419.5 L624.5,421.4 L678.1,420.0 L731.7,418.5 L785.3,421.5 L838.8,421.7 L892.4,421.7 L946.0,421.7" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="392" y1="270" x2="406" y2="270" stroke="#16a34a" stroke-width="3"/>
+<text x="410" y="274" font-size="11" fill="#374151">p50</text>
+<path d="M88.8,421.2 L142.4,421.1 L195.9,420.4 L249.5,417.1 L303.1,402.6 L356.7,378.7 L410.2,378.0 L463.8,377.2 L517.4,377.9 L571.0,353.9 L624.5,379.7 L678.1,369.5 L731.7,367.6 L785.3,380.5 L838.8,377.2 L892.4,396.2 L946.0,421.1" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="432.6" y1="270" x2="446.6" y2="270" stroke="#ea580c" stroke-width="3"/>
+<text x="450.6" y="274" font-size="11" fill="#374151">p95</text>
+<path d="M88.8,419.7 L142.4,419.3 L195.9,417.6 L249.5,408.9 L303.1,383.5 L356.7,333.1 L410.2,367.9 L463.8,366.1 L517.4,362.1 L571.0,331.1 L624.5,369.9 L678.1,361.7 L731.7,336.5 L785.3,371.9 L838.8,350.4 L892.4,380.1 L946.0,417.8" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="473.20000000000005" y1="270" x2="487.20000000000005" y2="270" stroke="#dc2626" stroke-width="3"/>
+<text x="491.20000000000005" y="274" font-size="11" fill="#374151">p99</text>
+</svg>

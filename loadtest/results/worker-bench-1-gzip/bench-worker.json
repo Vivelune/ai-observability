@@ -1,0 +1,54 @@
+{
+  "compression": true,
+  "transform_ms_per_1k_events": 45.3,
+  "results": [
+    {
+      "batch_size": 500,
+      "events": 40000,
+      "wall_seconds": 3.95,
+      "events_per_second": 10115,
+      "inserts": 160,
+      "avg_rows_per_span_insert": 400,
+      "insert_p50_ms": 15.1,
+      "insert_p95_ms": 34.7,
+      "insert_share_of_wall_pct": 68,
+      "other_ms_per_1k_events": 31.6
+    },
+    {
+      "batch_size": 2000,
+      "events": 40000,
+      "wall_seconds": 2.36,
+      "events_per_second": 16927,
+      "inserts": 40,
+      "avg_rows_per_span_insert": 1600,
+      "insert_p50_ms": 29.5,
+      "insert_p95_ms": 83.6,
+      "insert_share_of_wall_pct": 50,
+      "other_ms_per_1k_events": 29.3
+    },
+    {
+      "batch_size": 5000,
+      "events": 40000,
+      "wall_seconds": 2.21,
+      "events_per_second": 18091,
+      "inserts": 16,
+      "avg_rows_per_span_insert": 4000,
+      "insert_p50_ms": 57.7,
+      "insert_p95_ms": 115.1,
+      "insert_share_of_wall_pct": 43,
+      "other_ms_per_1k_events": 31.4
+    },
+    {
+      "batch_size": 20000,
+      "events": 40000,
+      "wall_seconds": 1.84,
+      "events_per_second": 21767,
+      "inserts": 4,
+      "avg_rows_per_span_insert": 16000,
+      "insert_p50_ms": 270.1,
+      "insert_p95_ms": 373,
+      "insert_share_of_wall_pct": 40,
+      "other_ms_per_1k_events": 27.5
+    }
+  ]
+}

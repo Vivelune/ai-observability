@@ -12,7 +12,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ["packages/**/*.test.ts", "apps/**/*.test.ts"],
+    include: ["packages/**/*.test.ts", "apps/**/*.test.ts", "loadtest/**/*.test.mjs"],
     exclude: ["**/node_modules/**", "**/dist/**"],
     // The first NestJS app in a file takes a few seconds to boot on slower machines.
     testTimeout: 30_000,

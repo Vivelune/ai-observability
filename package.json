@@ -14,7 +14,8 @@
     "ingest:start": "pnpm --filter @ai-observability/ingest start",
     "db:migrate": "pnpm --filter @ai-observability/ingest db:migrate",
     "db:clickhouse": "pnpm --filter @ai-observability/worker db:migrate",
-    "worker:start": "pnpm --filter @ai-observability/worker start"
+    "worker:start": "pnpm --filter @ai-observability/worker start",
+    "loadtest": "pnpm --filter @ai-observability/loadtest load"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
