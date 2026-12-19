@@ -1,0 +1,17 @@
+{
+  "name": "@ai-observability/loadtest",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "load": "node --env-file=../.env scripts/run.mjs",
+    "seed": "node --env-file=../.env scripts/seed.mjs",
+    "bench-trace": "node --env-file=../.env scripts/bench-trace.mjs",
+    "bench-worker": "node --env-file=../.env scripts/bench-worker.mjs",
+    "charts": "node scripts/chart-benchmarks.mjs"
+  },
+  "dependencies": {
+    "@clickhouse/client": "^1.10.0",
+    "kafkajs": "^2.2.4"
+  }
+}

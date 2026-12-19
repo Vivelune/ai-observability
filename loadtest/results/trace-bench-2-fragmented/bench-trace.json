@@ -1,0 +1,60 @@
+{
+  "database": "aiobs_bench",
+  "spans": 1000000,
+  "traces": 20000,
+  "active_parts": 350,
+  "label": "350 small parts, merges stopped",
+  "results": [
+    {
+      "key": "trace_by_id",
+      "title": "Trace by id (all columns, FINAL)",
+      "samples": 100,
+      "rows_returned": 50,
+      "p50_ms": 385.8,
+      "p95_ms": 474.7,
+      "p99_ms": 557.1,
+      "max_ms": 557.1
+    },
+    {
+      "key": "trace_by_id_no_final",
+      "title": "Trace by id (all columns, no FINAL)",
+      "samples": 100,
+      "rows_returned": 50,
+      "p50_ms": 98.8,
+      "p95_ms": 129.5,
+      "p99_ms": 163.4,
+      "max_ms": 163.4
+    },
+    {
+      "key": "trace_by_id_limit1by",
+      "title": "Trace by id (all columns, LIMIT 1 BY dedupe)",
+      "samples": 100,
+      "rows_returned": 50,
+      "p50_ms": 108.6,
+      "p95_ms": 154.8,
+      "p99_ms": 175.4,
+      "max_ms": 175.4
+    },
+    {
+      "key": "trace_totals",
+      "title": "Totals for one trace (trace_summary view)",
+      "samples": 100,
+      "rows_returned": 1,
+      "p50_ms": 193.4,
+      "p95_ms": 244.4,
+      "p99_ms": 283.6,
+      "max_ms": 283.6
+    },
+    {
+      "key": "recent_traces",
+      "title": "20 most recent traces of a tenant (trace_summary view)",
+      "samples": 5,
+      "rows_returned": 20,
+      "p50_ms": 196.3,
+      "p95_ms": 214.6,
+      "p99_ms": 214.6,
+      "max_ms": 214.6
+    }
+  ],
+  "plan": "Expression ((Project names + Projection))\n  Filter ((WHERE + Change column names to column identifiers))\n    ReadFromMergeTree (aiobs_bench.spans)\n    Indexes:\n      MinMax\n        Condition: true\n        Parts: 350/350\n        Granules: 350/350\n      Partition\n        Condition: true\n        Parts: 350/350\n        Granules: 350/350\n      PrimaryKey\n        Keys: \n          tenant_id\n          trace_id\n        Condition: and((trace_id in ['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001']), (tenant_id in ['bench-1', 'bench-1']))\n        Parts: 346/350\n        Granules: 346/350"
+}

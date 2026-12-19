@@ -1,0 +1,9 @@
+{
+  "os": "Linux 6.18.44-fc-v1607 (x64)",
+  "cpu": "1 x Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memory_gb": 3.9,
+  "node": "v22.23.5",
+  "k6": "k6 v0.55.0 (commit/90bb9415d0, go1.23.3, linux/amd64)",
+  "docker": "not available",
+  "note": "k6, the API, the worker and the databases ran on this one machine unless you say otherwise"
+}

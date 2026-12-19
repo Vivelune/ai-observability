@@ -1,0 +1,60 @@
+{
+  "database": "aiobs_bench",
+  "spans": 1000000,
+  "traces": 20000,
+  "active_parts": 2,
+  "label": "merged into 1 part",
+  "results": [
+    {
+      "key": "trace_by_id",
+      "title": "Trace by id (all columns, FINAL)",
+      "samples": 100,
+      "rows_returned": 50,
+      "p50_ms": 12.5,
+      "p95_ms": 18.1,
+      "p99_ms": 32.3,
+      "max_ms": 32.3
+    },
+    {
+      "key": "trace_by_id_no_final",
+      "title": "Trace by id (all columns, no FINAL)",
+      "samples": 100,
+      "rows_returned": 50,
+      "p50_ms": 9.6,
+      "p95_ms": 13.3,
+      "p99_ms": 25.3,
+      "max_ms": 25.3
+    },
+    {
+      "key": "trace_by_id_limit1by",
+      "title": "Trace by id (all columns, LIMIT 1 BY dedupe)",
+      "samples": 100,
+      "rows_returned": 50,
+      "p50_ms": 12.9,
+      "p95_ms": 19.6,
+      "p99_ms": 34.7,
+      "max_ms": 34.7
+    },
+    {
+      "key": "trace_totals",
+      "title": "Totals for one trace (trace_summary view)",
+      "samples": 100,
+      "rows_returned": 1,
+      "p50_ms": 12.4,
+      "p95_ms": 18.2,
+      "p99_ms": 30.8,
+      "max_ms": 30.8
+    },
+    {
+      "key": "recent_traces",
+      "title": "20 most recent traces of a tenant (trace_summary view)",
+      "samples": 5,
+      "rows_returned": 20,
+      "p50_ms": 29.6,
+      "p95_ms": 30,
+      "p99_ms": 30,
+      "max_ms": 30
+    }
+  ],
+  "plan": "Expression ((Project names + Projection))\n  Filter ((WHERE + Change column names to column identifiers))\n    ReadFromMergeTree (aiobs_bench.spans)\n    Indexes:\n      MinMax\n        Condition: true\n        Parts: 2/2\n        Granules: 251/251\n      Partition\n        Condition: true\n        Parts: 2/2\n        Granules: 251/251\n      PrimaryKey\n        Keys: \n          tenant_id\n          trace_id\n        Condition: and((trace_id in ['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001']), (tenant_id in ['bench-1', 'bench-1']))\n        Parts: 2/2\n        Granules: 2/251"
+}

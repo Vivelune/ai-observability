@@ -1,0 +1,50 @@
+{
+  "database": "aiobs_bench",
+  "spans": 1000000,
+  "traces": 20000,
+  "active_parts": 10,
+  "label": "10 unmerged parts",
+  "results": [
+    {
+      "key": "trace_by_id",
+      "title": "Trace by id (all columns, FINAL)",
+      "samples": 300,
+      "rows_returned": 50,
+      "p50_ms": 36,
+      "p95_ms": 49.7,
+      "p99_ms": 99.7,
+      "max_ms": 202.8
+    },
+    {
+      "key": "trace_by_id_no_final",
+      "title": "Trace by id (all columns, no FINAL)",
+      "samples": 300,
+      "rows_returned": 50,
+      "p50_ms": 12.4,
+      "p95_ms": 20,
+      "p99_ms": 23,
+      "max_ms": 29.4
+    },
+    {
+      "key": "trace_totals",
+      "title": "Totals for one trace (trace_summary view)",
+      "samples": 300,
+      "rows_returned": 1,
+      "p50_ms": 32.5,
+      "p95_ms": 49.2,
+      "p99_ms": 60.1,
+      "max_ms": 61.7
+    },
+    {
+      "key": "recent_traces",
+      "title": "20 most recent traces of a tenant (trace_summary view)",
+      "samples": 15,
+      "rows_returned": 20,
+      "p50_ms": 43.7,
+      "p95_ms": 83.4,
+      "p99_ms": 83.4,
+      "max_ms": 83.4
+    }
+  ],
+  "plan": "Expression ((Project names + Projection))\n  Filter ((WHERE + Change column names to column identifiers))\n    ReadFromMergeTree (aiobs_bench.spans)\n    Indexes:\n      MinMax\n        Condition: true\n        Parts: 10/10\n        Granules: 127/127\n      Partition\n        Condition: true\n        Parts: 10/10\n        Granules: 127/127\n      PrimaryKey\n        Keys: \n          tenant_id\n          trace_id\n        Condition: and((trace_id in ['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001']), (tenant_id in ['bench-1', 'bench-1']))\n        Parts: 10/10\n        Granules: 10/127"
+}
