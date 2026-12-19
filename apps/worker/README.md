@@ -35,12 +35,17 @@ in `spans`) and see how long it takes:
 pnpm --filter @ai-observability/worker query-trace <tenant_id> <trace_id>
 ```
 
-Or in SQL:
+Or in SQL. Use this pattern for one trace: it keeps the latest version of each span without `FINAL`, which
+gets slow when ClickHouse has many unmerged parts (ADR 0010, measured in `docs/load-test-report.md`):
 
 ```
 SELECT name, type, status, model, cost_micro_usd, duration_ms
-FROM spans FINAL
-WHERE tenant_id = '<tenant_id>' AND trace_id = '<trace_id>'
+FROM (
+  SELECT * FROM spans
+  WHERE tenant_id = '<tenant_id>' AND trace_id = '<trace_id>'
+  ORDER BY span_id, sent_at DESC
+  LIMIT 1 BY span_id
+)
 ORDER BY start_time
 ```
 
@@ -60,8 +65,8 @@ FROM trace_summary WHERE tenant_id = '<tenant_id>' ORDER BY start_time DESC LIMI
 | `evals`         | one row per eval result | `tenant_id, trace_id, eval_id` |
 | `trace_summary` | view: totals per trace  | (groups `spans FINAL`)         |
 
-All three are `ReplacingMergeTree(sent_at)`, partitioned by month, with a 30 day TTL. Always read
-with `FINAL` when you need exact numbers (see ADR 0008). Money is integer micro-dollars:
+All three are `ReplacingMergeTree(sent_at)`, partitioned by month, with a 30 day TTL. Reads must
+deduplicate: use `LIMIT 1 BY` for one trace (ADR 0010) and `FINAL` for larger reads (ADR 0008). Money is integer micro-dollars:
 `cost_micro_usd / 1,000,000` is US dollars.
 
 ## Cost
