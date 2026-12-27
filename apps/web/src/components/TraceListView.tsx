@@ -16,13 +16,16 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const activeCursor = cursorStack[cursorStack.length - 1];
 
   useEffect(() => {
     let cancelled = false;
+
     setLoading(true);
     setError(null);
+
     fetchTraces(apiKey, {
       from: from || undefined,
       to: to || undefined,
@@ -37,18 +40,28 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
         setNextCursor(data.next_cursor);
       })
       .catch((err: Error) => {
-        if (!cancelled) setError(err.message);
+        if (!cancelled) {
+          setError(err.message);
+        }
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       });
+
     return () => {
       cancelled = true;
     };
-  }, [apiKey, from, to, status, model, activeCursor]);
+  }, [apiKey, from, to, status, model, activeCursor, refreshKey]);
 
   function resetPagination() {
     setCursorStack([undefined]);
+  }
+
+  function handleRefresh() {
+    resetPagination();
+    setRefreshKey((prev) => prev + 1);
   }
 
   return (
@@ -63,6 +76,7 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
             resetPagination();
           }}
         />
+
         <input
           type="text"
           placeholder="to (ISO)"
@@ -72,6 +86,7 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
             resetPagination();
           }}
         />
+
         <select
           value={status}
           onChange={(e) => {
@@ -84,6 +99,7 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
           <option value="error">error</option>
           <option value="unset">unset</option>
         </select>
+
         <input
           type="text"
           placeholder="model (e.g. gpt-4o-mini)"
@@ -93,13 +109,15 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
             resetPagination();
           }}
         />
-        <button type="button" className="btn btn-secondary" onClick={() => resetPagination()}>
+
+        <button type="button" className="btn btn-secondary" onClick={handleRefresh}>
           Refresh
         </button>
       </div>
 
       {error && <div className="error-banner">{error}</div>}
-      {loading && <div className="panel">Loading traces…</div>}
+
+      {loading && <div className="panel">Loading traces...</div>}
 
       <table>
         <thead>
@@ -113,6 +131,7 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
             <th>Trace ID</th>
           </tr>
         </thead>
+
         <tbody>
           {items.map((t) => (
             <tr key={t.trace_id} className="clickable" onClick={() => onSelectTrace(t.trace_id)}>
@@ -125,6 +144,7 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
               <td>{t.trace_id}</td>
             </tr>
           ))}
+
           {!loading && items.length === 0 && (
             <tr>
               <td colSpan={7}>No traces found.</td>
@@ -142,16 +162,20 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
         >
           Prev Page
         </button>
+
         <button
           type="button"
           className="btn btn-secondary"
           disabled={!nextCursor}
           onClick={() => {
-            if (nextCursor) setCursorStack((prev) => [...prev, nextCursor]);
+            if (nextCursor) {
+              setCursorStack((prev) => [...prev, nextCursor]);
+            }
           }}
         >
           Next Page
         </button>
+
         <span>Page {cursorStack.length}</span>
       </div>
     </section>
