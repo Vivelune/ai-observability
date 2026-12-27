@@ -1,10 +1,4 @@
-
-import {
-  BadRequestException,
-  Inject,
-  Injectable,
-  NotFoundException,
-} from "@nestjs/common";
+import { BadRequestException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import type { ClickHouseClient } from "@clickhouse/client";
 import { CLICKHOUSE_CLIENT } from "./tokens";
 import { decodeCursor, encodeCursor } from "./cursor";
@@ -88,9 +82,7 @@ export class QueryService {
         throw new BadRequestException("Invalid 'from' timestamp");
       }
 
-      where.push(
-        "start_time >= parseDateTime64BestEffort({from:String}, 3)",
-      );
+      where.push("start_time >= parseDateTime64BestEffort({from:String}, 3)");
 
       queryParams.from = params.from;
     }
@@ -100,9 +92,7 @@ export class QueryService {
         throw new BadRequestException("Invalid 'to' timestamp");
       }
 
-      where.push(
-        "start_time <= parseDateTime64BestEffort({to:String}, 3)",
-      );
+      where.push("start_time <= parseDateTime64BestEffort({to:String}, 3)");
 
       queryParams.to = params.to;
     }
@@ -174,11 +164,7 @@ export class QueryService {
 
       GROUP BY tenant_id, trace_id
 
-      HAVING ${
-        where
-          .filter((w) => !w.startsWith("tenant_id ="))
-          .join(" AND ") || "1 = 1"
-      }
+      HAVING ${where.filter((w) => !w.startsWith("tenant_id =")).join(" AND ") || "1 = 1"}
 
       ORDER BY start_time DESC, trace_id DESC
       LIMIT {limit:UInt32}
@@ -290,9 +276,7 @@ export class QueryService {
     group_by: "trace" | "tenant";
     rows: CostGroupRow[];
   }> {
-    const filters: string[] = [
-      "tenant_id = {tenant_id:String}",
-    ];
+    const filters: string[] = ["tenant_id = {tenant_id:String}"];
 
     const queryParams: Record<string, unknown> = {
       tenant_id: tenantId,
@@ -303,9 +287,7 @@ export class QueryService {
         throw new BadRequestException("Invalid 'from' timestamp");
       }
 
-      filters.push(
-        "start_time >= parseDateTime64BestEffort({from:String}, 3)",
-      );
+      filters.push("start_time >= parseDateTime64BestEffort({from:String}, 3)");
 
       queryParams.from = from;
     }
@@ -315,22 +297,14 @@ export class QueryService {
         throw new BadRequestException("Invalid 'to' timestamp");
       }
 
-      filters.push(
-        "start_time <= parseDateTime64BestEffort({to:String}, 3)",
-      );
+      filters.push("start_time <= parseDateTime64BestEffort({to:String}, 3)");
 
       queryParams.to = to;
     }
 
-    const selectKey =
-      groupBy === "trace"
-        ? "toString(trace_id)"
-        : "tenant_id";
+    const selectKey = groupBy === "trace" ? "toString(trace_id)" : "tenant_id";
 
-    const groupExpr =
-      groupBy === "trace"
-        ? "trace_id"
-        : "tenant_id";
+    const groupExpr = groupBy === "trace" ? "trace_id" : "tenant_id";
 
     const sql = `
       SELECT

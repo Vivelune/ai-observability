@@ -32,7 +32,10 @@ export function CostView({ apiKey }: Props) {
       <div className="filters">
         <label>
           Group By:{" "}
-          <select value={groupBy} onChange={(e) => setGroupBy(e.target.value as "trace" | "tenant")}>
+          <select
+            value={groupBy}
+            onChange={(e) => setGroupBy(e.target.value as "trace" | "tenant")}
+          >
             <option value="trace">trace</option>
             <option value="tenant">tenant</option>
           </select>

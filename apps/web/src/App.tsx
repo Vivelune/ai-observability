@@ -75,10 +75,7 @@ export function App() {
             onBack={() => setSelectedTraceId(null)}
           />
         ) : tab === "traces" ? (
-          <TraceListView
-            apiKey={apiKey}
-            onSelectTrace={(traceId) => setSelectedTraceId(traceId)}
-          />
+          <TraceListView apiKey={apiKey} onSelectTrace={(traceId) => setSelectedTraceId(traceId)} />
         ) : (
           <CostView apiKey={apiKey} />
         )}

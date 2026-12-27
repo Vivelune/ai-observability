@@ -87,12 +87,7 @@ export function fetchTraceSpans(apiKey: string, traceId: string) {
   );
 }
 
-export function fetchCost(
-  apiKey: string,
-  groupBy: "trace" | "tenant",
-  from?: string,
-  to?: string,
-) {
+export function fetchCost(apiKey: string, groupBy: "trace" | "tenant", from?: string, to?: string) {
   const params = new URLSearchParams({ group_by: groupBy });
   if (from) params.set("from", from);
   if (to) params.set("to", to);

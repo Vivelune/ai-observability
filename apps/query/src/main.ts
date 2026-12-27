@@ -1,4 +1,3 @@
-
 import "reflect-metadata";
 import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
@@ -25,11 +24,7 @@ async function bootstrap(): Promise<void> {
     cors({
       origin: allowedOrigins,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-      allowedHeaders: [
-        "Authorization",
-        "X-API-Key",
-        "Content-Type",
-      ],
+      allowedHeaders: ["Authorization", "X-API-Key", "Content-Type"],
     }),
   );
 
@@ -39,10 +34,7 @@ async function bootstrap(): Promise<void> {
 }
 
 bootstrap().catch((error: unknown) => {
-  Logger.error(
-    error instanceof Error ? error.stack : String(error),
-    "QueryAPI",
-  );
+  Logger.error(error instanceof Error ? error.stack : String(error), "QueryAPI");
 
   process.exitCode = 1;
 });

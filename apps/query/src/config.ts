@@ -24,7 +24,9 @@ export interface QueryConfig {
   logLevel: "debug" | "info" | "warn" | "error";
 }
 
-export function loadQueryConfig(env: Record<string, string | undefined> = process.env): QueryConfig {
+export function loadQueryConfig(
+  env: Record<string, string | undefined> = process.env,
+): QueryConfig {
   const parsed = schema.parse(env);
   return {
     port: parsed.QUERY_PORT,

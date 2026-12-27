@@ -93,11 +93,7 @@ export function TraceListView({ apiKey, onSelectTrace }: Props) {
             resetPagination();
           }}
         />
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={() => resetPagination()}
-        >
+        <button type="button" className="btn btn-secondary" onClick={() => resetPagination()}>
           Refresh
         </button>
       </div>

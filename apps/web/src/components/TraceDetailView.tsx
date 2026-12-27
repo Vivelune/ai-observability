@@ -76,9 +76,7 @@ export function TraceDetailView({ apiKey, traceId, onBack }: Props) {
     if (spans.length === 0) return { minMs: 0, totalMs: 1 };
     const times = spans.map((s) => Date.parse(s.start_time) || 0);
     const minMs = Math.min(...times);
-    const maxEnd = Math.max(
-      ...spans.map((s, idx) => times[idx] + Math.max(s.duration_ms, 1)),
-    );
+    const maxEnd = Math.max(...spans.map((s, idx) => times[idx] + Math.max(s.duration_ms, 1)));
     return { minMs, totalMs: Math.max(maxEnd - minMs, 1) };
   }, [spans]);
 
