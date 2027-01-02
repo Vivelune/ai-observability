@@ -11,7 +11,10 @@
   },
   "dependencies": {
     "@ai-observability/schema": "workspace:*",
+    "@ai-observability/sdk": "workspace:*",
     "@clickhouse/client": "^1.10.0",
+    "bullmq": "^6.9.13",
+    "ioredis": "^6.2.0",
     "kafkajs": "^2.2.4",
     "pg": "^8.13.0",
     "zod": "^3.23.8"
