@@ -70,8 +70,7 @@ export class QueryService {
     const limit = Math.min(Math.max(params.limit ?? 50, 1), 200);
     const fetchLimit = limit + 1;
 
-    const where: string[] = ["tenant_id = {tenant_id:String}"];
-
+    const having: string[] = [];
     const queryParams: Record<string, unknown> = {
       tenant_id: params.tenantId,
       limit: fetchLimit,
@@ -82,7 +81,9 @@ export class QueryService {
         throw new BadRequestException("Invalid 'from' timestamp");
       }
 
-      where.push("start_time >= parseDateTime64BestEffort({from:String}, 3)");
+      having.push(
+        "min(start_time) >= parseDateTime64BestEffort({from:String}, 3)",
+      );
 
       queryParams.from = params.from;
     }
@@ -92,18 +93,24 @@ export class QueryService {
         throw new BadRequestException("Invalid 'to' timestamp");
       }
 
-      where.push("start_time <= parseDateTime64BestEffort({to:String}, 3)");
+      having.push(
+        "min(start_time) <= parseDateTime64BestEffort({to:String}, 3)",
+      );
 
       queryParams.to = params.to;
     }
 
     if (params.status) {
-      where.push("status = {status:String}");
+      having.push(
+        "if(countIf(status = 'error') > 0, 'error', any(status)) = {status:String}",
+      );
       queryParams.status = params.status;
     }
 
     if (params.model) {
-      where.push("has(models, {model:String})");
+      having.push(
+        "has(arrayFilter(x -> x != '', groupUniqArray(model)), {model:String})",
+      );
       queryParams.model = params.model;
     }
 
@@ -116,8 +123,8 @@ export class QueryService {
         throw new BadRequestException((err as Error).message);
       }
 
-      where.push(
-        `(start_time, trace_id) < (parseDateTime64BestEffort({cursor_start:String}, 3), {cursor_trace_id:UUID})`,
+      having.push(
+        "(min(start_time), trace_id) < (parseDateTime64BestEffort({cursor_start:String}, 3), {cursor_trace_id:UUID})",
       );
 
       queryParams.cursor_start = decoded.startTime;
@@ -127,32 +134,32 @@ export class QueryService {
     const sql = `
       SELECT
         trace_id,
-        any(name) AS name,
-        min(start_time) AS start_time,
+        any(name) AS trace_name,
+        min(start_time) AS trace_start_time,
 
         dateDiff(
           'millisecond',
           min(start_time),
           max(ifNull(end_time, now64(3, 'UTC')))
-        ) AS duration_ms,
+        ) AS trace_duration_ms,
 
-        toInt64(sum(input_tokens)) AS input_tokens,
-        toInt64(sum(output_tokens)) AS output_tokens,
-        toInt64(sum(input_tokens + output_tokens)) AS total_tokens,
-        toInt64(sum(cost_micro_usd)) AS cost_micro_usd,
+        toInt64(sum(input_tokens)) AS input_tokens_total,
+        toInt64(sum(output_tokens)) AS output_tokens_total,
+        toInt64(sum(input_tokens + output_tokens)) AS total_tokens_sum,
+        toInt64(sum(cost_micro_usd)) AS trace_cost_micro_usd,
 
         if(
           countIf(status = 'error') > 0,
           'error',
           any(status)
-        ) AS status,
+        ) AS trace_status,
 
         arrayFilter(
           x -> x != '',
           groupUniqArray(model)
-        ) AS models,
+        ) AS trace_models,
 
-        toUInt64(count()) AS span_count
+        toUInt64(count()) AS trace_span_count
 
       FROM (
         SELECT *
@@ -164,9 +171,10 @@ export class QueryService {
 
       GROUP BY tenant_id, trace_id
 
-      HAVING ${where.filter((w) => !w.startsWith("tenant_id =")).join(" AND ") || "1 = 1"}
+      HAVING ${having.join(" AND ") || "1 = 1"}
 
-      ORDER BY start_time DESC, trace_id DESC
+
+      ORDER BY trace_start_time DESC, trace_id DESC
       LIMIT {limit:UInt32}
     `;
 
@@ -176,10 +184,38 @@ export class QueryService {
       format: "JSONEachRow",
     });
 
-    const rows = await result.json<TraceListItem>();
+    type TraceQueryRow = {
+      trace_id: string;
+      trace_name: string;
+      trace_start_time: string;
+      trace_duration_ms: number;
+      input_tokens_total: number;
+      output_tokens_total: number;
+      total_tokens_sum: number;
+      trace_cost_micro_usd: number;
+      trace_status: string;
+      trace_models: string[];
+      trace_span_count: number;
+    };
+
+    const rows = await result.json<TraceQueryRow>();
 
     const hasMore = rows.length > limit;
-    const items = hasMore ? rows.slice(0, limit) : rows;
+    const selectedRows = hasMore ? rows.slice(0, limit) : rows;
+
+    const items: TraceListItem[] = selectedRows.map((row) => ({
+      trace_id: row.trace_id,
+      name: row.trace_name,
+      start_time: row.trace_start_time,
+      duration_ms: row.trace_duration_ms,
+      input_tokens: row.input_tokens_total,
+      output_tokens: row.output_tokens_total,
+      total_tokens: row.total_tokens_sum,
+      cost_micro_usd: row.trace_cost_micro_usd,
+      status: row.trace_status,
+      models: row.trace_models,
+      span_count: row.trace_span_count,
+    }));
 
     const last = items[items.length - 1];
 
@@ -308,13 +344,13 @@ export class QueryService {
 
     const sql = `
       SELECT
-        ${selectKey} AS key,
+        ${selectKey} AS cost_group_key,
         toUInt64(uniqExact(trace_id)) AS trace_count,
         toUInt64(count()) AS span_count,
-        toInt64(sum(input_tokens)) AS input_tokens,
-        toInt64(sum(output_tokens)) AS output_tokens,
-        toInt64(sum(cost_micro_usd)) AS cost_micro_usd,
-        toFloat64(sum(cost_micro_usd) / 1000000.0) AS cost_usd
+        toInt64(sum(input_tokens)) AS input_tokens_total,
+        toInt64(sum(output_tokens)) AS output_tokens_total,
+        toInt64(sum(cost_micro_usd)) AS total_cost_micro_usd,
+        toFloat64(sum(cost_micro_usd) / 1000000.0) AS total_cost_usd
 
       FROM (
         SELECT *
@@ -325,7 +361,7 @@ export class QueryService {
       )
 
       GROUP BY ${groupExpr}
-      ORDER BY cost_micro_usd DESC
+      ORDER BY total_cost_micro_usd DESC
       LIMIT 200
     `;
 
@@ -335,11 +371,31 @@ export class QueryService {
       format: "JSONEachRow",
     });
 
-    const rows = await result.json<CostGroupRow>();
+    type CostQueryRow = {
+      cost_group_key: string;
+      trace_count: number;
+      span_count: number;
+      input_tokens_total: number;
+      output_tokens_total: number;
+      total_cost_micro_usd: number;
+      total_cost_usd: number;
+    };
+
+    const rows = await result.json<CostQueryRow>();
+
+    const items: CostGroupRow[] = rows.map((row) => ({
+      key: row.cost_group_key,
+      trace_count: row.trace_count,
+      span_count: row.span_count,
+      input_tokens: row.input_tokens_total,
+      output_tokens: row.output_tokens_total,
+      cost_micro_usd: row.total_cost_micro_usd,
+      cost_usd: row.total_cost_usd,
+    }));
 
     return {
       group_by: groupBy,
-      rows,
+      rows: items,
     };
   }
 }
